@@ -1,0 +1,136 @@
+
+.scholarship-details-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: #080512;
+}
+
+.scholarship-details-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    background: #100b1d;
+}
+
+.scholarship-back-link {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #b875ff;
+    text-decoration: none;
+}
+
+.scholarship-details-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.scholarship-details-logo {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #21143b;
+    color: #c58aff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.scholarship-details-provider {
+    color: #9184a8;
+    font-size: 14px;
+}
+
+.scholarship-details-header h1 {
+    margin: 8px 0;
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.scholarship-details-category {
+    color: #b875ff;
+}
+
+.scholarship-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.scholarship-detail-box {
+    padding: 22px;
+    border-radius: 16px;
+    background: #171121;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.scholarship-detail-box small {
+    display: block;
+    margin-bottom: 10px;
+    color: #766b88;
+    font-size: 11px;
+}
+
+.scholarship-detail-box strong {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.scholarship-details-section {
+    margin-top: 30px;
+}
+
+.scholarship-details-section h2 {
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.scholarship-details-section p {
+    color: #9184a8;
+    line-height: 1.7;
+}
+
+.official-scholarship-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8b3dff, #df3cae);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+    .scholarship-details-page {
+        padding: 20px;
+    }
+
+    .scholarship-details-container {
+        padding: 25px;
+    }
+
+    .scholarship-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scholarship-details-header h1 {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .scholarship-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

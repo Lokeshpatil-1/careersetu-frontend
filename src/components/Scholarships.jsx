@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./../styles/Scholarships.css";
 
@@ -7,86 +7,93 @@ function Scholarships() {
 
     const [activeCategory, setActiveCategory] = useState("All");
     const [saved, setSaved] = useState([]);
+    const [scholarships, setScholarships] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
 
     /* =========================================
-       SCHOLARSHIP DATA
+       FETCH SCHOLARSHIPS FROM BACKEND
     ========================================= */
 
-    const scholarships = [
-        {
-            id: 1,
-            title: "AICTE Pragati Scholarship",
-            provider: "AICTE",
-            category: "Engineering",
-            amount: "₹50,000 / Year",
-            deadline: "30 September 2026",
-            eligibility: "Female students pursuing technical education",
-            level: "UG",
-            logo: "A",
-            featured: true
-        },
-        {
-            id: 2,
-            title: "Central Sector Scholarship",
-            provider: "Government of India",
-            category: "Merit",
-            amount: "₹12,000 / Year",
-            deadline: "15 October 2026",
-            eligibility: "Meritorious undergraduate students",
-            level: "UG",
-            logo: "G",
-            featured: true
-        },
-        {
-            id: 3,
-            title: "Reliance Foundation Scholarship",
-            provider: "Reliance Foundation",
-            category: "Private",
-            amount: "₹2,00,000",
-            deadline: "31 October 2026",
-            eligibility: "Students with strong academic performance",
-            level: "UG",
-            logo: "R",
-            featured: false
-        },
-        {
-            id: 4,
-            title: "Tata Capital Pankh Scholarship",
-            provider: "Tata Capital",
-            category: "Private",
-            amount: "Up to ₹50,000",
-            deadline: "20 October 2026",
-            eligibility: "Students from financially weaker backgrounds",
-            level: "UG",
-            logo: "T",
-            featured: false
-        },
-        {
-            id: 5,
-            title: "Post Matric Scholarship",
-            provider: "Government of Maharashtra",
-            category: "Government",
-            amount: "As per scheme",
-            deadline: "31 December 2026",
-            eligibility: "Eligible Maharashtra students",
-            level: "UG",
-            logo: "M",
-            featured: false
-        },
-        {
-            id: 6,
-            title: "LIC Golden Jubilee Scholarship",
-            provider: "LIC India",
-            category: "Merit",
-            amount: "₹40,000 / Year",
-            deadline: "25 November 2026",
-            eligibility: "Students with excellent academic records",
-            level: "UG",
-            logo: "L",
-            featured: false
-        }
-    ];
+    useEffect(() => {
+
+        fetch("http://localhost:8085/scholarships")
+
+            .then((response) => {
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch scholarships");
+                }
+
+                return response.json();
+            })
+
+            .then((result) => {
+
+                if (result.success) {
+
+                    const formattedScholarships =
+                        result.data.map((scholarship) => ({
+
+                            id: scholarship.scholarshipId,
+
+                            title: scholarship.title,
+
+                            provider: scholarship.provider,
+
+                            category: scholarship.category,
+
+                            amount: scholarship.amount,
+
+                            deadline: scholarship.deadline,
+
+                            eligibility: scholarship.eligibility,
+
+                            level: scholarship.level,
+
+                            logo: scholarship.logo,
+
+                            featured: scholarship.featured,
+
+                            officialUrl: scholarship.officialUrl,
+
+                            status: scholarship.status
+
+                        }));
+
+                    setScholarships(formattedScholarships);
+
+                } else {
+
+                    setError(
+                        "Unable to fetch scholarships"
+                    );
+
+                }
+
+            })
+
+            .catch((err) => {
+
+                console.error(
+                    "Scholarship API Error:",
+                    err
+                );
+
+                setError(
+                    "Unable to connect to scholarship server"
+                );
+
+            })
+
+            .finally(() => {
+
+                setLoading(false);
+
+            });
+
+    }, []);
 
 
     /* =========================================
@@ -137,6 +144,7 @@ function Scholarships() {
             ]);
 
         }
+
     };
 
 
@@ -264,314 +272,369 @@ function Scholarships() {
 
 
                     {/* =========================================
+                        LOADING
+                    ========================================= */}
+
+                    {loading && (
+
+                        <div className="scholarship-loading">
+                            Loading scholarships...
+                        </div>
+
+                    )}
+
+
+                    {/* =========================================
+                        ERROR
+                    ========================================= */}
+
+                    {!loading && error && (
+
+                        <div className="scholarship-error">
+                            {error}
+                        </div>
+
+                    )}
+
+
+                    {/* =========================================
                         FEATURED SCHOLARSHIPS
                     ========================================= */}
 
-                    <section className="featured-section">
+                    {!loading && !error && (
+
+                        <section className="featured-section">
 
 
-                        <div className="section-heading">
+                            <div className="section-heading">
 
-                            <div>
+                                <div>
 
-                                <span>
-                                    HANDPICKED FOR YOU
-                                </span>
+                                    <span>
+                                        HANDPICKED FOR YOU
+                                    </span>
 
-                                <h2>
-                                    Featured Scholarships
-                                </h2>
+                                    <h2>
+                                        Featured Scholarships
+                                    </h2>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setActiveCategory("All")
+                                    }
+                                >
+                                    View All →
+                                </button>
 
                             </div>
 
 
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setActiveCategory("All")
-                                }
-                            >
-                                View All →
-                            </button>
-
-                        </div>
+                            <div className="featured-grid">
 
 
-                        <div className="featured-grid">
+                                {scholarships
+                                    .filter(
+                                        (scholarship) =>
+                                            scholarship.featured
+                                    )
+                                    .map((scholarship) => (
+
+                                        <article
+                                            className="featured-scholarship-card"
+                                            key={scholarship.id}
+                                        >
 
 
-                            {scholarships
-                                .filter(
-                                    (scholarship) =>
-                                        scholarship.featured
-                                )
-                                .map((scholarship) => (
-
-                                    <article
-                                        className="featured-scholarship-card"
-                                        key={scholarship.id}
-                                    >
+                                            <div className="featured-top">
 
 
-                                        <div className="featured-top">
+                                                <div className="scholarship-provider-logo">
+                                                    {scholarship.logo}
+                                                </div>
 
 
-                                            <div className="scholarship-provider-logo">
-                                                {scholarship.logo}
+                                                <button
+                                                    type="button"
+                                                    className={
+                                                        saved.includes(
+                                                            scholarship.id
+                                                        )
+                                                            ? "saved"
+                                                            : ""
+                                                    }
+                                                    onClick={() =>
+                                                        toggleSave(
+                                                            scholarship.id
+                                                        )
+                                                    }
+                                                >
+
+                                                    {saved.includes(
+                                                        scholarship.id
+                                                    )
+                                                        ? "♥"
+                                                        : "♡"}
+
+                                                </button>
+
                                             </div>
 
 
-                                            <button
-                                                type="button"
-                                                className={
-                                                    saved.includes(
-                                                        scholarship.id
-                                                    )
-                                                        ? "saved"
-                                                        : ""
-                                                }
-                                                onClick={() =>
-                                                    toggleSave(
-                                                        scholarship.id
-                                                    )
-                                                }
-                                            >
-
-                                                {saved.includes(
-                                                    scholarship.id
-                                                )
-                                                    ? "♥"
-                                                    : "♡"}
-
-                                            </button>
-
-                                        </div>
-
-
-                                        <span className="featured-provider">
-                                            {scholarship.provider}
-                                        </span>
-
-
-                                        <h3>
-                                            {scholarship.title}
-                                        </h3>
-
-
-                                        <div className="featured-amount">
-                                            {scholarship.amount}
-                                        </div>
-
-
-                                        <div className="featured-bottom">
-
-
-                                            <span>
-                                                📅 Deadline:{" "}
-                                                {scholarship.deadline}
+                                            <span className="featured-provider">
+                                                {scholarship.provider}
                                             </span>
 
 
-                                            <Link
-                                                to={`/scholarships/${scholarship.id}`}
-                                            >
-                                                View Details →
-                                            </Link>
+                                            <h3>
+                                                {scholarship.title}
+                                            </h3>
 
-                                        </div>
 
-                                    </article>
+                                            <div className="featured-amount">
+                                                {scholarship.amount}
+                                            </div>
 
-                                ))}
 
-                        </div>
+                                            <div className="featured-bottom">
 
-                    </section>
+
+                                                <span>
+                                                    📅 Deadline:{" "}
+                                                    {scholarship.deadline}
+                                                </span>
+
+
+                                                <Link
+                                                    to={`/scholarships/${scholarship.id}`}
+                                                >
+                                                    View Details →
+                                                </Link>
+
+                                            </div>
+
+                                        </article>
+
+                                    ))}
+
+
+                            </div>
+
+                        </section>
+
+                    )}
 
 
                     {/* =========================================
                         ALL SCHOLARSHIPS
                     ========================================= */}
 
-                    <section className="all-scholarships-section">
+                    {!loading && !error && (
+
+                        <section className="all-scholarships-section">
 
 
-                        <div className="section-heading">
+                            <div className="section-heading">
 
-                            <div>
+                                <div>
 
-                                <span>
-                                    EXPLORE OPPORTUNITIES
-                                </span>
+                                    <span>
+                                        EXPLORE OPPORTUNITIES
+                                    </span>
 
-                                <h2>
-                                    Find the Right Scholarship
-                                </h2>
+                                    <h2>
+                                        Find the Right Scholarship
+                                    </h2>
+
+                                </div>
 
                             </div>
 
-                        </div>
+
+                            {/* =====================================
+                                FILTERS
+                            ===================================== */}
+
+                            <div className="scholarship-filters">
 
 
-                        {/* =====================================
-                            FILTERS
-                        ===================================== */}
+                                {categories.map((category) => (
 
-                        <div className="scholarship-filters">
-
-
-                            {categories.map((category) => (
-
-                                <button
-                                    type="button"
-                                    key={category}
-                                    className={
-                                        activeCategory === category
-                                            ? "active"
-                                            : ""
-                                    }
-                                    onClick={() =>
-                                        setActiveCategory(category)
-                                    }
-                                >
-                                    {category}
-                                </button>
-
-                            ))}
-
-                        </div>
-
-
-                        {/* =====================================
-                            SCHOLARSHIP CARDS
-                        ===================================== */}
-
-                        <div className="scholarship-grid">
-
-
-                            {filteredScholarships.map(
-                                (scholarship) => (
-
-                                    <article
-                                        className="scholarship-card"
-                                        key={scholarship.id}
+                                    <button
+                                        type="button"
+                                        key={category}
+                                        className={
+                                            activeCategory === category
+                                                ? "active"
+                                                : ""
+                                        }
+                                        onClick={() =>
+                                            setActiveCategory(category)
+                                        }
                                     >
+                                        {category}
+                                    </button>
+
+                                ))}
 
 
-                                        <div className="scholarship-card-top">
+                            </div>
 
 
-                                            <div className="scholarship-card-logo">
-                                                {scholarship.logo}
-                                            </div>
+                            {/* =====================================
+                                SCHOLARSHIP CARDS
+                            ===================================== */}
+
+                            <div className="scholarship-grid">
 
 
-                                            <button
-                                                type="button"
-                                                className={
-                                                    saved.includes(
-                                                        scholarship.id
-                                                    )
-                                                        ? "saved"
-                                                        : ""
-                                                }
-                                                onClick={() =>
-                                                    toggleSave(
-                                                        scholarship.id
-                                                    )
-                                                }
+                                {filteredScholarships.length === 0 ? (
+
+                                    <div className="no-scholarships">
+                                        No scholarships found.
+                                    </div>
+
+                                ) : (
+
+                                    filteredScholarships.map(
+                                        (scholarship) => (
+
+                                            <article
+                                                className="scholarship-card"
+                                                key={scholarship.id}
                                             >
 
-                                                {saved.includes(
-                                                    scholarship.id
-                                                )
-                                                    ? "♥"
-                                                    : "♡"}
 
-                                            </button>
-
-                                        </div>
+                                                <div className="scholarship-card-top">
 
 
-                                        <span className="scholarship-provider">
-                                            {scholarship.provider}
-                                        </span>
+                                                    <div className="scholarship-card-logo">
+                                                        {scholarship.logo}
+                                                    </div>
 
 
-                                        <h3>
-                                            {scholarship.title}
-                                        </h3>
+                                                    <button
+                                                        type="button"
+                                                        className={
+                                                            saved.includes(
+                                                                scholarship.id
+                                                            )
+                                                                ? "saved"
+                                                                : ""
+                                                        }
+                                                        onClick={() =>
+                                                            toggleSave(
+                                                                scholarship.id
+                                                            )
+                                                        }
+                                                    >
+
+                                                        {saved.includes(
+                                                            scholarship.id
+                                                        )
+                                                            ? "♥"
+                                                            : "♡"}
+
+                                                    </button>
 
 
-                                        <p>
-                                            {scholarship.eligibility}
-                                        </p>
+                                                </div>
 
 
-                                        <div className="scholarship-info-row">
+                                                <span className="scholarship-provider">
+                                                    {scholarship.provider}
+                                                </span>
 
 
-                                            <div>
-
-                                                <small>
-                                                    AWARD
-                                                </small>
-
-                                                <strong>
-                                                    {scholarship.amount}
-                                                </strong>
-
-                                            </div>
+                                                <h3>
+                                                    {scholarship.title}
+                                                </h3>
 
 
-                                            <div>
-
-                                                <small>
-                                                    LEVEL
-                                                </small>
-
-                                                <strong>
-                                                    {scholarship.level}
-                                                </strong>
-
-                                            </div>
-
-                                        </div>
+                                                <p>
+                                                    {scholarship.eligibility}
+                                                </p>
 
 
-                                        <div className="scholarship-card-footer">
+                                                <div className="scholarship-info-row">
 
 
-                                            <span>
-                                                📅{" "}
-                                                {scholarship.deadline}
-                                            </span>
+                                                    <div>
+
+                                                        <small>
+                                                            AWARD
+                                                        </small>
+
+                                                        <strong>
+                                                            {scholarship.amount}
+                                                        </strong>
+
+                                                    </div>
 
 
-                                            <Link
-                                                to={`/scholarships/${scholarship.id}`}
-                                            >
-                                                Details →
-                                            </Link>
+                                                    <div>
 
-                                        </div>
+                                                        <small>
+                                                            LEVEL
+                                                        </small>
 
-                                    </article>
+                                                        <strong>
+                                                            {scholarship.level}
+                                                        </strong>
 
-                                )
-                            )}
+                                                    </div>
 
-                        </div>
 
-                    </section>
+                                                </div>
+
+
+                                                <div className="scholarship-card-footer">
+
+
+                                                    <span>
+                                                        📅{" "}
+                                                        {scholarship.deadline}
+                                                    </span>
+
+
+                                                    <Link
+                                                        to={`/scholarships/${scholarship.id}`}
+                                                    >
+                                                        Details →
+                                                    </Link>
+
+                                                </div>
+
+
+                                            </article>
+
+                                        )
+                                    )
+
+                                )}
+
+
+                            </div>
+
+
+                        </section>
+
+                    )}
 
 
                 </div>
 
+
             </main>
 
+
         </div>
+
     );
 }
+
 
 export default Scholarships;

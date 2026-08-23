@@ -26,6 +26,7 @@ import MyApplications from "./components/MyApplications";
 import SavedJobs from "./components/SavedJobs";
 
 import Scholarships from "./components/Scholarships";
+import ScholarshipDetails from "./components/ScholarshipDetails";
 import StudentScholarships from "./components/StudentScholarships";
 
 import GovernmentJobs from "./components/GovernmentJobs";
@@ -45,6 +46,7 @@ import ManageJobs from "./components/ManageJobs";
 import ManageApplications from "./components/ManageApplications";
 import StudentGovernmentJobs from "./components/StudentGovernmentJobs";
 import StudentSavedJobs from "./components/StudentSavedJobs";
+
 
 
 /* =====================================================
@@ -145,6 +147,11 @@ function App() {
                     <Route
                         path="/scholarships"
                         element={<Scholarships />}
+                    />
+
+                    <Route
+                        path="/scholarships/:id"
+                        element={<ScholarshipDetails />}
                     />
 
 
