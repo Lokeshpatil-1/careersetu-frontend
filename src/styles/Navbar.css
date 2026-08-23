@@ -1,0 +1,334 @@
+.navbar {
+    width: 100%;
+
+    background: #0b0620;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+.navbar-container {
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 15px 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+/* ================= LOGO ================= */
+
+.logo {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+.logo-icon {
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #ec4899
+    );
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 0 25px rgba(124, 58, 237, 0.45);
+}
+
+
+.logo-text {
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1;
+}
+
+
+.logo-text span {
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: 800;
+}
+
+
+.logo-text small {
+    margin-top: 4px;
+
+    color: #a78bfa;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    font-weight: 700;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 27px;
+}
+
+
+.nav-links a {
+    position: relative;
+
+    color: #c4bdd8;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+    white-space: nowrap;
+}
+
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+.nav-links a.active {
+    color: white;
+}
+
+
+.nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: -20px;
+
+    height: 2px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #8b5cf6,
+        #ec4899
+    );
+}
+
+
+/* ================= ACTIONS ================= */
+
+.nav-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+.theme-btn {
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 17px;
+}
+
+
+.login-btn {
+    padding: 9px 19px;
+
+    border-radius: 8px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+.register-btn {
+    padding: 10px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        100deg,
+        #7c3aed,
+        #ec4899
+    );
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px rgba(124, 58, 237, 0.3);
+
+    transition: 0.3s;
+}
+
+
+.register-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(236, 72, 153, 0.35);
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1150px) {
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 850px) {
+
+    .navbar-container {
+        flex-wrap: wrap;
+
+        padding: 13px 20px;
+    }
+
+    .nav-links {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        overflow-x: auto;
+
+        padding: 12px 0 3px;
+
+        gap: 22px;
+    }
+
+    .nav-links a.active::after {
+        bottom: -5px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .theme-btn {
+        display: none;
+    }
+
+    .login-btn {
+        padding: 8px 13px;
+    }
+
+    .register-btn {
+        padding: 9px 13px;
+    }
+
+    .logo-text span {
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 37px;
+
+        height: 37px;
+    }
+
+}   
